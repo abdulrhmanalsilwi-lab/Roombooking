@@ -1,0 +1,381 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174b73"><title>حجز القاعات</title><style>
+:root{--p:#174b73;--a:#d5a84b;--bg:#f2f6fa;--txt:#1d2b38;--mut:#718096;--bd:#e1e8ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--p);color:#fff;font-weight:bold;cursor:pointer}button.sec{background:#e8eef5;color:var(--p)}button.red{background:#fff0f0;color:#a33}button:disabled{opacity:.5}.hide{display:none!important}.field{margin:12px 0}.field label{display:block;color:var(--mut);font-size:13px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:white}.field textarea{min-height:75px}.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(145deg,var(--p),#0b2439)}.loginbox{width:min(440px,100%);background:#fff;border-radius:22px;padding:25px;text-align:center}.logos{display:flex;justify-content:center;gap:12px}.logo{width:70px;height:70px;border:1px dashed #aab8c7;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:10px;color:#8191a1}.logo img{width:100%;height:100%;object-fit:contain}.login h1{color:var(--p)}.login h2{font-size:17px;font-weight:normal;color:#667}.login button{width:100%;margin-top:8px}.hint{font-size:12px;color:var(--mut);background:#f5f7fa;padding:10px;border-radius:9px;line-height:1.8}.top{background:var(--p);color:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center}.brand .logo{width:45px;height:45px;background:#ffffff15}.brand small{display:block;opacity:.8}.top button{background:#ffffff20}.wrap{max-width:1300px;margin:auto;padding:14px;display:grid;grid-template-columns:190px 1fr;gap:14px}.nav,.panel,.room,.stat{background:white;border:1px solid var(--bd);border-radius:14px}.nav{padding:9px;height:max-content}.nav button{display:block;width:100%;text-align:right;background:transparent;color:#425365;margin:3px 0}.nav button.active{background:#eaf1f7;color:var(--p)}.main{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.stat{padding:14px}.stat small{color:var(--mut)}.stat strong{display:block;color:var(--p);font-size:23px;margin-top:6px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:9px;align-items:end;padding:13px;margin-bottom:13px}.filters .field{margin:0}.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.room{overflow:hidden}.photo{height:145px;background:#e1ebf3}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.head{display:flex;justify-content:space-between;gap:8px}.head h3{margin:0 0 7px}.meta{font-size:12px;color:var(--mut);line-height:1.8}.pill{font-size:11px;padding:6px 9px;border-radius:30px;background:#e6f5ec;color:#18794e;height:max-content;white-space:nowrap}.pill.busy{background:#fff0e3;color:#a15d12}.booking{background:#fff6e9;color:#79521f;padding:10px;border-radius:9px;font-size:12px;line-height:1.9;margin-top:9px}.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--bd);font-size:13px}th{background:#f6f8fb;color:#667}.modalback{position:fixed;inset:0;background:#14223388;display:grid;place-items:center;padding:12px;z-index:10}.modal{background:#fff;border-radius:18px;width:min(680px,100%);padding:19px;max-height:92vh;overflow:auto}.modal h3{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.slotlist{display:grid;gap:8px}.slot{border:1px solid var(--bd);padding:10px;border-radius:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.slot.no{background:#fff2ed;color:#944}.slot.yes{background:#f0f9f4;color:#17633f}.toast{position:fixed;bottom:15px;left:15px;background:#173c58;color:white;padding:12px 16px;border-radius:10px;z-index:30}.status{font-size:12px;padding:5px 9px;border-radius:20px;background:#e6f5ec;color:#17633f}.status.off{background:#fff0f0;color:#a33}@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:9px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.rooms{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}}
+</style></head><body>
+<section id="login" class="login"><div class="loginbox"><div class="logos"><div class="logo" id="uniLogo">شعار الجامعة</div><div class="logo" id="collegeLogo">شعار الكلية</div></div><h1 id="appName">حجز القاعات</h1><h2 id="collegeName">اسم الكلية</h2><p id="universityName">اسم الجامعة</p><div class="field"><label>اسم المستخدم</label><input id="username" autocomplete="username" placeholder="اسم المستخدم"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div><button id="loginBtn">تسجيل الدخول</button><button id="bioBtn" class="sec hide">الدخول بالبصمة</button><p class="hint">يلزم اتصال بالإنترنت لتسجيل الدخول ومشاهدة الحجوزات المحدثة. لا توجد حسابات تجريبية ثابتة.</p><div id="loginStatus" class="meta"></div></div></section>
+<section id="app" class="hide"><header class="top"><div class="brand"><div class="logo" id="topLogo">الجامعة</div><div><b id="topApp">حجز القاعات</b><small id="topNames">الكلية · الجامعة</small></div></div><div><span id="who"></span> <button id="logoutBtn">خروج</button></div></header><div class="wrap"><aside class="nav"><button class="active" data-page="rooms">القاعات</button><button data-page="mine">حجوزاتي</button><button data-page="all">جدول الحجوزات</button><button data-page="profile">إعداداتي</button><button data-page="admin" id="adminNav" class="hide">لوحة المطور</button></aside><main class="main">
+<section id="roomsPage"><h2>القاعات الدراسية</h2><p class="meta">تظهر الحجوزات وتحديثاتها لجميع المستخدمين فوراً عبر الإنترنت.</p><div class="stats"><div class="stat"><small>إجمالي الأماكن</small><strong id="total">0</strong></div><div class="stat"><small>متاحة في يوم البحث</small><strong id="available">0</strong></div><div class="stat"><small>حجوزاتي القادمة</small><strong id="mycount">0</strong></div></div><div class="panel filters"><div class="field"><label>بحث</label><input id="search" placeholder="اسم القاعة / الموقع"></div><div class="field"><label>اليوم</label><input id="date" type="date"></div><div class="field"><label>المبنى</label><select id="building"><option value="">كل المباني</option></select></div><button id="refresh">تحديث</button></div><div id="roomlist" class="rooms"></div></section>
+<section id="minePage" class="panel hide"><h2>حجوزاتي</h2><div id="mine"></div></section><section id="allPage" class="panel hide"><h2>جدول الحجوزات</h2><div id="all"></div></section><section id="profilePage" class="panel hide"><h2>إعداداتي</h2><p id="profileInfo"></p><div class="field"><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="newPassword" type="password"></div><button id="changePass">تغيير كلمة المرور</button><hr><label><input id="biometricToggle" type="checkbox"> تفعيل الدخول بالبصمة على هذا الجهاز (في نسخة APK فقط)</label><p class="hint">البصمة لا تستبدل حساب Firebase؛ هي تحقق محلي على الجهاز بعد وجود جلسة تسجيل دخول محفوظة. في المتصفح العادي لن تتوفر.</p></section><section id="adminPage" class="panel hide"><h2>لوحة المطور</h2><p class="hint">هذه الأدوات للمطور فقط. الصلاحيات ومنع الحجز المزدوج محمية عبر قواعد Firestore والمعاملات الذرية.</p><div class="actions"><button id="roomsAdmin">إدارة القاعات</button><button id="usersAdmin">إدارة المناديب</button><button id="officialAdmin">الجدول الرسمي</button><button id="brandAdmin">تخصيص الواجهة</button><button id="seedRooms" class="sec">استيراد القاعات المبدئية (54)</button></div><div id="adminUsers"></div></section>
+</main></div></section><div id="modal"></div><div id="toast"></div>
+<script src="firebase-config.js"></script><script type="module">
+const BiometricAuth = { checkBiometry: async () => ({ isAvailable: false }), verifyIdentity: async () => false };
+import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,setPersistence,browserLocalPersistence,inMemoryPersistence} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,setDoc,updateDoc,deleteDoc,runTransaction,serverTimestamp,query,where} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+const cfg=window.FIREBASE_CONFIG;let fb,auth,db,current=null,rooms=[],bookings=[],official=[],brand={},unsub=[];
+const SLOTS=['08:00–10:00','10:00–12:00','12:00–14:00','14:00–16:00','16:00–18:00'],DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=(v,max=300)=>String(v??'').trim().slice(0,max);
+function msg(t){$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('toast').replaceChildren(),3000)}
+function ensureOnline(){if(!navigator.onLine)throw Error('لا يوجد اتصال بالإنترنت')}
+function ensureDeveloper(){if(!current||current.role!=='developer')throw Error('هذه العملية للمطور فقط')}
+
+function weekday(date){return new Date(date+'T12:00:00').getDay()}
+function booked(room,date,slot){return bookings.find(b=>String(b.roomId)===String(room)&&b.date===date&&Number(b.slot)===Number(slot))}
+function blocked(room,date,slot){return official.find(o=>String(o.roomId)===String(room)&&Number(o.weekday)===weekday(date)&&Number(o.slot)===Number(slot))}
+function setLogo(id,src,txt){$(id).innerHTML=src?`<img src="${src}">`:txt}
+function applyBrand(){document.documentElement.style.setProperty('--p',brand.primary||'#174b73');document.documentElement.style.setProperty('--a',brand.accent||'#d5a84b');['appName','topApp'].forEach(id=>$(id).textContent=brand.app||'حجز القاعات');$('collegeName').textContent=brand.college||'اسم الكلية';$('universityName').textContent=brand.university||'اسم الجامعة';$('topNames').textContent=(brand.college||'')+' · '+(brand.university||'');setLogo('uniLogo',brand.uniLogo,'شعار الجامعة');setLogo('collegeLogo',brand.collegeLogo,'شعار الكلية');setLogo('topLogo',brand.uniLogo,'الجامعة')}
+
+function subscribe(){
+  unsub.forEach(f=>f());unsub=[];
+  unsub.push(onSnapshot(collection(db,'rooms'),s=>{rooms=s.docs.map(x=>({id:x.id,...x.data()}));populateBuildings();render()},e=>msg('تعذر تحميل القاعات: '+e.message)));
+  unsub.push(onSnapshot(collection(db,'bookings'),s=>{bookings=s.docs.map(x=>({id:x.id,...x.data()}));render();drawTables()},e=>msg('تعذر تحديث الحجوزات')));
+  unsub.push(onSnapshot(collection(db,'official'),s=>{official=s.docs.map(x=>({id:x.id,...x.data()}));render()},e=>msg('تعذر تحميل الجدول الرسمي')));
+  unsub.push(onSnapshot(doc(db,'settings','brand'),s=>{brand=s.exists()?s.data():{};applyBrand()},()=>{}));
+}
+
+function populateBuildings(){let old=$('building').value;let bs=[...new Set(rooms.map(r=>r.building).filter(Boolean))];$('building').innerHTML='<option value="">كل المباني</option>'+bs.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');$('building').value=bs.includes(old)?old:''}
+
+function render(){
+  if(!current)return;
+  let date=$('date').value||new Date().toISOString().slice(0,10),search=$('search').value.toLowerCase(),bld=$('building').value;
+  let rs=rooms.filter(r=>r.active!==false&&(!search||(r.name+' '+r.building+' '+r.location).toLowerCase().includes(search))&&(!bld||r.building===bld));
+  $('total').textContent=rooms.filter(r=>r.active!==false).length;
+  $('available').textContent=rs.filter(r=>SLOTS.some((s,i)=>!booked(r.id,date,i)&&!blocked(r.id,date,i))).length;
+  $('mycount').textContent=bookings.filter(b=>b.uid===current.uid&&b.date>=date).length;
+  $('roomlist').innerHTML=rs.map(r=>{
+    let day=bookings.filter(x=>String(x.roomId)===String(r.id)&&x.date===date).sort((a,b)=>a.slot-b.slot);
+    let busy=SLOTS.filter((s,i)=>booked(r.id,date,i)||blocked(r.id,date,i)).length;
+    return `<article class="room"><div class="photo">${r.photo?`<img src="${r.photo}">`:''}</div><div class="body"><div class="head"><div><h3>${esc(r.name)}</h3><div class="meta">${esc(r.building)} · ${esc(r.type)} · ${esc(r.location)} · الدور ${esc(r.floor)}<br>السعة ${esc(r.capacity||'—')} · ${esc(r.description||'')}</div></div><span class="pill ${busy===5?'busy':''}">${busy===5?'مكتملة':'متاحة جزئياً'}</span></div><p class="meta">الفترات المشغولة ${busy} من 5</p>${day.map(x=>`<div class="booking"><b>${esc(x.display)}</b><br>${esc(x.major)} · المستوى ${esc(x.level)}<br>${SLOTS[x.slot]}<br>${esc(x.purpose)}</div>`).join('')}<div class="foot"><span class="meta">${date}</span><button onclick="window.showSlots('${r.id}')">عرض الفترات / حجز</button></div></div></article>`;
+  }).join('')||'لا توجد نتائج';
+}
+
+window.showSlots=id=>{
+  let r=rooms.find(x=>String(x.id)===String(id)),d=$('date').value;
+  if(!r)return;
+  modal(`<h3>فترات ${esc(r.name)} — ${d}</h3><p class="hint">تزامن مباشر. يمكن حجز فترتين أو أكثر، بشرط أن تكون كل فترة متاحة.</p><div class="slotlist">${SLOTS.map((s,i)=>{
+    let b=booked(id,d,i),o=blocked(id,d,i);
+    return `<div class="slot ${b||o?'no':'yes'}"><span><b>الفترة ${i+1} · ${s}</b><br><small>${b?`محجوزة: ${esc(b.display)} · ${esc(b.major)} · المستوى ${esc(b.level)} · ${esc(b.purpose)}`:o?`مشغولة رسمياً: ${esc(o.course)} · ${esc(o.major)} · ${esc(o.level)}`:'متاحة للحجز'}</small></span>${b&&(b.uid===current.uid||current.role==='developer')?`<button class="red" onclick="window.cancel('${b.id}')">إلغاء الحجز</button>`:!b&&!o?`<button onclick="window.bookingForm('${id}',${i})">حجز</button>`:''}</div>`;
+  }).join('')}</div><div class="actions"><button class="sec" onclick="window.closeModal()">إغلاق</button></div>`);
+};
+
+// حجز ذري (Atomic Transaction) لمنع الحجز المزدوج بالكامل على خطة Spark
+async function bookSlotSpark({roomId,date,slot,purpose}){
+  ensureOnline();
+  roomId=clean(roomId,128);
+  date=clean(date,10);
+  slot=Number(slot);
+  purpose=clean(purpose,250);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||slot<0||slot>4||!purpose)throw Error('بيانات الحجز غير صحيحة أو السبب فارغ');
+  const wd=weekday(date);
+  if(wd===5)throw Error('يوم الجمعة إجازة رسمية، الحجز متاح من السبت إلى الخميس');
+  const bookingId=`${roomId}_${date}_${slot}`;
+  const officialId=`${roomId}_${wd}_${slot}`;
+  const roomRef=doc(db,'rooms',roomId);
+  const bookingRef=doc(db,'bookings',bookingId);
+  const officialRef=doc(db,'official',officialId);
+
+  await runTransaction(db,async tx=>{
+    const [roomSnap,oldSnap,offSnap]=await Promise.all([tx.get(roomRef),tx.get(bookingRef),tx.get(officialRef)]);
+    if(!roomSnap.exists()||roomSnap.data().active===false)throw Error('القاعة غير متاحة');
+    if(offSnap.exists())throw Error('الفترة مشغولة رسمياً حسب الجدول الدراسي');
+    if(oldSnap.exists())throw Error('عذراً، هذه الفترة تم حجزها للتو من مستخدم آخر');
+    tx.set(bookingRef,{
+      id:bookingId,
+      roomId,
+      date,
+      weekday:wd,
+      slot,
+      purpose,
+      uid:current.uid,
+      username:current.username||'',
+      display:current.display||'',
+      major:current.major||'',
+      level:current.level||'',
+      department:current.department||'',
+      status:'active',
+      createdAt:serverTimestamp()
+    });
+  });
+}
+
+async function cancelBookingSpark(id){
+  ensureOnline();
+  const ref=doc(db,'bookings',clean(id,128));
+  await runTransaction(db,async tx=>{
+    const s=await tx.get(ref);
+    if(!s.exists())throw Error('الحجز غير موجود');
+    if(s.data().uid!==current.uid&&current.role!=='developer')throw Error('يمكنك إلغاء حجوزاتك فقط');
+    tx.delete(ref);
+  });
+}
+
+window.bookingForm=(id,slot)=>{
+  let r=rooms.find(x=>String(x.id)===String(id));
+  modal(`<h3>تأكيد حجز ${esc(r.name)}</h3><p>${$('date').value} — ${SLOTS[slot]}</p><div class="field"><label>سبب الحجز</label><input id="purpose" placeholder="محاضرة / مراجعة / نشاط"></div><div class="actions"><button id="confirmBooking">تأكيد</button><button class="sec" onclick="window.showSlots('${id}')">رجوع</button></div>`);
+  $('confirmBooking').onclick=async()=>{
+    $('confirmBooking').disabled=true;
+    try{
+      await bookSlotSpark({roomId:id,date:$('date').value,slot,purpose:$('purpose').value});
+      closeModal();
+      msg('تم الحجز بنجاح');
+    }catch(e){
+      $('confirmBooking').disabled=false;
+      msg(e.message||'تعذر الحجز');
+    }
+  };
+};
+
+window.cancel=async id=>{
+  if(!confirm('هل تريد إلغاء الحجز؟'))return;
+  try{
+    await cancelBookingSpark(id);
+    closeModal();
+    msg('تم إلغاء الحجز');
+  }catch(e){
+    msg(e.message);
+  }
+};
+
+function drawTables(){
+  let mine=bookings.filter(b=>b.uid===current.uid);
+  let rows=a=>a.length?`<div class="tablewrap"><table><tr><th>القاعة</th><th>الاسم</th><th>التخصص</th><th>المستوى</th><th>اليوم</th><th>الفترة</th><th>السبب</th><th>إجراء</th></tr>${a.sort((x,y)=>x.date.localeCompare(y.date)||x.slot-y.slot).map(b=>`<tr><td>${esc(rooms.find(r=>String(r.id)===String(b.roomId))?.name||b.roomId)}</td><td>${esc(b.display)}</td><td>${esc(b.major)}</td><td>${esc(b.level)}</td><td>${esc(b.date)}</td><td>${SLOTS[b.slot]}</td><td>${esc(b.purpose)}</td><td>${b.uid===current.uid||current.role==='developer'?`<button class="red" onclick="window.cancel('${b.id}')">إلغاء</button>`:''}</td></tr>`).join('')}</table></div>`:'لا توجد حجوزات';
+  $('mine').innerHTML=rows(mine);
+  $('all').innerHTML=rows(bookings);
+}
+
+function modal(html){$('modal').innerHTML=`<div class="modalback" onclick="if(event.target===this)window.closeModal()"><div class="modal">${html}</div></div>`}
+function closeModal(){$('modal').replaceChildren()}window.closeModal=closeModal;
+function page(name,btn){['rooms','mine','all','profile','admin'].forEach(x=>$(x+'Page').classList.toggle('hide',x!==name));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===btn));if(name==='profile')$('profileInfo').textContent=`${current.display} — ${current.major||''} — المستوى ${current.level||''} (${current.department||''})`;if(name==='admin')loadUsers();}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page,b));
+$('date').value=new Date().toISOString().slice(0,10);
+['search','date','building'].forEach(id=>$(id).addEventListener('input',render));
+$('refresh').onclick=render;
+
+$('loginBtn').onclick=async()=>{
+  try{
+    ensureOnline();
+    if(!cfg||cfg.apiKey.startsWith('REPLACE'))throw Error('لم يتم إعداد Firebase بعد. راجع دليل الإعداد.');
+    $('loginStatus').textContent='جارٍ تسجيل الدخول…';
+    await setPersistence(auth,browserLocalPersistence);
+    let u=$('username').value.trim().toLowerCase();
+    let email=u.includes('@')?u:(u+'@campus-booking.app');
+    await signInWithEmailAndPassword(auth,email,$('password').value);
+    $('loginStatus').textContent='';
+  }catch(e){
+    $('loginStatus').textContent=e.message;
+  }
+};
+
+$('logoutBtn').onclick=()=>signOut(auth);
+$('changePass').onclick=async()=>{
+  let p=$('newPassword').value;
+  if(p.length<8)return msg('كلمة المرور 8 أحرف على الأقل');
+  try{
+    await updatePassword(auth.currentUser,p);
+    $('newPassword').value='';
+    msg('تم تغيير كلمة المرور');
+  }catch(e){
+    msg(e.code==='auth/requires-recent-login'?'سجل الدخول مجدداً ثم غيّر كلمة المرور':e.message);
+  }
+};
+
+$('biometricToggle').onchange=async e=>{
+  try{
+    if(!window.Capacitor?.isNativePlatform?.())throw Error('البصمة متاحة بعد بناء APK فقط');
+    if(e.target.checked){
+      const r=await BiometricAuth.checkBiometry();
+      if(!r.isAvailable)throw Error('البصمة غير متاحة على هذا الجهاز');
+      localStorage.setItem('bio_enabled','1');
+      msg('تم تفعيل قفل البصمة لهذا الجهاز');
+    }else{
+      localStorage.removeItem('bio_enabled');
+      msg('تم إيقاف البصمة');
+    }
+  }catch(err){
+    e.target.checked=false;
+    msg(err.message);
+  }
+};
+
+async function bioPrompt(){
+  try{
+    if(localStorage.getItem('bio_enabled')!=='1'||!window.Capacitor?.isNativePlatform?.())return;
+    await BiometricAuth.verifyIdentity({reason:'فتح تطبيق حجز القاعات',title:'تأكيد الهوية'});
+  }catch(e){
+    await signOut(auth);
+    msg('فشل التحقق بالبصمة');
+  }
+}
+
+async function loadUsers(){if(current.role!=='developer')return;$('adminUsers').innerHTML='';}
+
+// إنشاء مندوب باستخدام تطبيق Firebase ثانوي حتى لا يسجل خروج المطور الحالي
+async function createDelegateSpark(d){
+  ensureOnline();ensureDeveloper();
+  const username=clean(d.username,50).toLowerCase();
+  const display=clean(d.display,100);
+  const password=String(d.password||'');
+  if(!/^[a-z0-9._-]{3,50}$/.test(username)||display.length<2||password.length<8)throw Error('اسم المستخدم يجب أن يكون 3 أحرف على الأقل وكلمة المرور 8 أحرف على الأقل');
+  const email=username+'@campus-booking.app';
+  const tempApp=initializeApp(cfg,'tempCreate_'+Date.now());
+  try{
+    const tempAuth=getAuth(tempApp);
+    await setPersistence(tempAuth,inMemoryPersistence);
+    const cred=await createUserWithEmailAndPassword(tempAuth,email,password);
+    await setDoc(doc(db,'users',cred.user.uid),{
+      username,
+      display,
+      role:'delegate',
+      major:clean(d.major,100),
+      level:clean(d.level,50),
+      department:clean(d.department,100),
+      active:true,
+      createdAt:serverTimestamp()
+    });
+    await signOut(tempAuth);
+  }finally{
+    await deleteApp(tempApp);
+  }
+}
+
+$('usersAdmin').onclick=async()=>{
+  let snap=await getDocs(collection(db,'users'));
+  let users=snap.docs.map(d=>({uid:d.id,...d.data()})).filter(u=>u.role==='delegate');
+  modal(`<h3>إدارة المناديب</h3><div class="field"><label>اسم المستخدم (إنجليزي)</label><input id="nu"></div><div class="field"><label>الاسم الظاهر</label><input id="nd"></div><div class="grid"><div class="field"><label>التخصص</label><input id="nm"></div><div class="field"><label>المستوى</label><input id="nl"></div><div class="field"><label>القسم / الجهة</label><input id="np"></div><div class="field"><label>كلمة مرور أولية (8 أحرف+)</label><input id="npass" type="password"></div></div><button id="addUser">إنشاء مستخدم</button><hr>${users.map(u=>`<p>${esc(u.display)} (${esc(u.username)}) — ${esc(u.major)} — ${esc(u.level)} ${u.active===false?'[معطل]':''} <button class="sec" onclick="window.editUser('${u.uid}')">تعديل</button><button class="red" onclick="window.delUser('${u.uid}')">تعطيل/حذف</button></p>`).join('')||'لا يوجد مناديب بعد'}<div class="actions"><button class="sec" onclick="window.closeModal()">إغلاق</button></div>`);
+  $('addUser').onclick=async()=>{
+    try{
+      await createDelegateSpark({username:$('nu').value,display:$('nd').value,major:$('nm').value,level:$('nl').value,department:$('np').value,password:$('npass').value});
+      msg('تم إنشاء الحساب');
+      $('usersAdmin').click();
+    }catch(e){msg(e.message)}
+  };
+  window.editUser=uid=>{
+    let u=users.find(x=>x.uid===uid);
+    modal(`<h3>تعديل المندوب</h3><div class="field"><label>الاسم</label><input id="ed" value="${esc(u.display)}"></div><div class="field"><label>التخصص</label><input id="em" value="${esc(u.major)}"></div><div class="field"><label>المستوى</label><input id="el" value="${esc(u.level)}"></div><div class="field"><label>القسم</label><input id="ep" value="${esc(u.department)}"></div><label><input id="ea" type="checkbox" ${u.active?'checked':''}> حساب مفعل</label><button id="saveU">حفظ</button><button class="sec" onclick="window.closeModal()">إغلاق</button>`);
+    $('saveU').onclick=async()=>{
+      try{
+        ensureOnline();ensureDeveloper();
+        await updateDoc(doc(db,'users',uid),{display:clean($('ed').value,100),major:clean($('em').value,100),level:clean($('el').value,50),department:clean($('ep').value,100),active:$('ea').checked});
+        msg('تم التعديل');
+        $('usersAdmin').click();
+      }catch(e){msg(e.message)}
+    };
+  };
+  window.delUser=async uid=>{
+    if(confirm('تعطيل وحذف بيانات المندوب من النظام؟'))try{
+      ensureOnline();ensureDeveloper();
+      await deleteDoc(doc(db,'users',uid));
+      msg('تم حذف المندوب وإلغاء صلاحياته');
+      $('usersAdmin').click();
+    }catch(e){msg(e.message)}
+  };
+};
+
+async function saveRoomSpark(d){
+  ensureOnline();ensureDeveloper();
+  const id=clean(d.id||doc(collection(db,'rooms')).id,128);
+  const room={
+    id,
+    name:clean(d.name,100),
+    building:clean(d.building,100),
+    type:clean(d.type,30),
+    location:clean(d.location,100),
+    floor:clean(d.floor,30),
+    capacity:Number(d.capacity)||0,
+    description:clean(d.description,300),
+    photo:clean(d.photo,2000000),
+    active:d.active!==false
+  };
+  if(!room.name||!room.building||!room.type)throw Error('اسم القاعة والمبنى والنوع مطلوبة');
+  await setDoc(doc(db,'rooms',id),room);
+}
+
+$('roomsAdmin').onclick=()=>{
+  modal(`<h3>إدارة القاعات</h3><div class="field"><label>اختر قاعة للتعديل أو اتركها جديدة</label><select id="rid"><option value="new">＋ قاعة جديدة</option>${rooms.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></div><div class="field"><label>اسم القاعة</label><input id="rn"></div><div class="grid"><div class="field"><label>المبنى</label><input id="rb"></div><div class="field"><label>النوع</label><select id="rt"><option>قاعة</option><option>مدرج</option><option>معمل</option></select></div><div class="field"><label>الموقع</label><input id="rl"></div><div class="field"><label>الدور</label><input id="rf"></div><div class="field"><label>السعة</label><input id="rc" type="number"></div><div class="field"><label>وصف</label><input id="rd"></div></div><div class="field"><label>رابط صورة القاعة (بعد رفعها للاستضافة)</label><input id="rp" type="url"></div><label><input id="ra" type="checkbox" checked> قاعة نشطة</label><div class="actions"><button id="saveR">حفظ القاعة</button><button class="red" id="deleteR">حذف القاعة المختارة</button><button class="sec" onclick="window.closeModal()">إغلاق</button></div>`);
+  function fill(){let r=rooms.find(x=>String(x.id)===String($('rid').value));['rn','rb','rl','rf','rc','rd','rp'].forEach((id,i)=>$(id).value=r?[r.name,r.building,r.location,r.floor,r.capacity,r.description,r.photo][i]:'');$('rt').value=r?.type||'قاعة';$('ra').checked=r?.active!==false}
+  $('rid').onchange=fill;fill();
+  $('saveR').onclick=async()=>{
+    let r=rooms.find(x=>String(x.id)===String($('rid').value));
+    try{
+      await saveRoomSpark({id:r?.id,name:$('rn').value,building:$('rb').value,type:$('rt').value,location:$('rl').value,floor:$('rf').value,capacity:$('rc').value,description:$('rd').value,photo:$('rp').value,active:$('ra').checked});
+      closeModal();msg('تم حفظ القاعة');
+    }catch(e){msg(e.message)}
+  };
+  $('deleteR').onclick=async()=>{
+    let r=rooms.find(x=>String(x.id)===String($('rid').value));
+    if(!r)return msg('اختر قاعة');
+    if(confirm('حذف القاعة؟'))try{
+      ensureOnline();ensureDeveloper();
+      await deleteDoc(doc(db,'rooms',String(r.id)));
+      closeModal();msg('تم الحذف');
+    }catch(e){msg(e.message)}
+  };
+};
+
+$('officialAdmin').onclick=()=>{
+  modal(`<h3>الجدول الدراسي الرسمي</h3><p class="hint">تمنع الفترات الرسمية الحجز تلقائياً حسب القاعة واليوم والفترة. السبت إلى الخميس متاحة للحجز والجمعة إجازة.</p><div class="field"><label>القاعة</label><select id="or">${rooms.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></div><div class="grid"><div class="field"><label>اليوم</label><select id="od">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></div><div class="field"><label>الفترة</label><select id="os">${SLOTS.map((s,i)=>`<option value="${i}">الفترة ${i+1} · ${s}</option>`).join('')}</select></div><div class="field"><label>المادة / النشاط</label><input id="oc"></div><div class="field"><label>التخصص</label><input id="om"></div><div class="field"><label>المستوى</label><input id="ol"></div><div class="field"><label>القسم / الجهة</label><input id="op"></div></div><button id="saveO">إضافة / حفظ الفترة</button><hr>${official.map(o=>`<p>${esc(rooms.find(r=>String(r.id)===String(o.roomId))?.name)} — ${DAYS[o.weekday]} — ${SLOTS[o.slot]} — ${esc(o.course)} / ${esc(o.major)} / ${esc(o.level)} <button class="red" onclick="window.delOfficial('${o.id}')">حذف</button></p>`).join('')}<button class="sec" onclick="window.closeModal()">إغلاق</button>`);
+  $('saveO').onclick=async()=>{
+    try{
+      ensureOnline();ensureDeveloper();
+      const roomId=clean($('or').value,128),weekdayNum=Number($('od').value),slotNum=Number($('os').value),course=clean($('oc').value,120);
+      if(!roomId||weekdayNum<0||weekdayNum>6||slotNum<0||slotNum>4||!course)throw Error('أكمل بيانات الجدول الرسمي');
+      const id=`${roomId}_${weekdayNum}_${slotNum}`;
+      await setDoc(doc(db,'official',id),{id,roomId,weekday:weekdayNum,slot:slotNum,course,major:clean($('om').value,100),level:clean($('ol').value,50),department:clean($('op').value,100)});
+      msg('تم حفظ الفترة');$('officialAdmin').click();
+    }catch(e){msg(e.message)}
+  };
+  window.delOfficial=async id=>{
+    try{
+      ensureOnline();ensureDeveloper();
+      await deleteDoc(doc(db,'official',clean(id,128)));
+      msg('تم الحذف');$('officialAdmin').click();
+    }catch(e){msg(e.message)}
+  };
+};
+
+$('brandAdmin').onclick=()=>{
+  modal(`<h3>تخصيص الواجهة</h3><div class="field"><label>اسم الجامعة</label><input id="bu" value="${esc(brand.university||'')}"></div><div class="field"><label>اسم الكلية</label><input id="bc" value="${esc(brand.college||'')}"></div><div class="field"><label>اسم التطبيق</label><input id="ba" value="${esc(brand.app||'حجز القاعات')}"></div><div class="grid"><div class="field"><label>اللون الرئيسي</label><input id="bp" type="color" value="${brand.primary||'#174b73'}"></div><div class="field"><label>لون التمييز</label><input id="bx" type="color" value="${brand.accent||'#d5a84b'}"></div></div><div class="field"><label>رابط شعار الجامعة</label><input id="bul" value="${esc(brand.uniLogo||'')}"></div><div class="field"><label>رابط شعار الكلية</label><input id="bcl" value="${esc(brand.collegeLogo||'')}"></div><button id="saveB">حفظ التغييرات</button><button class="sec" onclick="window.closeModal()">إغلاق</button>`);
+  $('saveB').onclick=async()=>{
+    try{
+      ensureOnline();ensureDeveloper();
+      await setDoc(doc(db,'settings','brand'),{university:clean($('bu').value,120),college:clean($('bc').value,120),app:clean($('ba').value,80),primary:clean($('bp').value,20),accent:clean($('bx').value,20),uniLogo:clean($('bul').value,2000000),collegeLogo:clean($('bcl').value,2000000)});
+      closeModal();msg('تم حفظ الواجهة');
+    }catch(e){msg(e.message)}
+  };
+};
+
+$('seedRooms').onclick=async()=>{
+  if(!confirm('إضافة القاعات الأساسية الـ54؟ سيتم حفظها في قاعدة البيانات المشتركة.'))return;
+  try{
+    let data=await fetch('./rooms_seed.json').then(r=>r.json());
+    for(let r of data)await saveRoomSpark(r);
+    msg('تم استيراد القاعات الـ54 بنجاح');
+  }catch(e){msg('فشل الاستيراد: '+e.message)}
+};
+
+$('adminNav').onclick=()=>page('admin',$('adminNav'));
+
+if(cfg&&!cfg.apiKey.startsWith('REPLACE')){
+  fb=initializeApp(cfg);auth=getAuth(fb);db=getFirestore(fb);
+  onAuthStateChanged(auth,async user=>{
+    if(!user){unsub.forEach(f=>f());$('app').classList.add('hide');$('login').classList.remove('hide');current=null;return;}
+    if(!navigator.onLine){await signOut(auth);msg('الاتصال بالإنترنت مطلوب');return;}
+    try{
+      let s=await getDoc(doc(db,'users',user.uid));
+      if(!s.exists()||!s.data().active){await signOut(auth);msg('الحساب غير مفعل');return;}
+      current={uid:user.uid,...s.data()};
+      $('login').classList.add('hide');
+      $('app').classList.remove('hide');
+      $('who').textContent=current.display+' ('+current.role+')';
+      $('adminNav').classList.toggle('hide',current.role!=='developer');
+      subscribe();
+      await bioPrompt();
+    }catch(e){
+      msg('تعذر التحقق من الحساب: '+e.message);
+    }
+  });
+}else $('loginStatus').textContent='Firebase غير مهيأ. اقرأ README_AR.md لإكمال إعداد الخادم.';
+window.addEventListener('offline',()=>msg('انقطع الإنترنت؛ التحديث والحجز متوقفان'));
+window.addEventListener('online',()=>msg('عاد الاتصال بالإنترنت'));
+</script></body></html>
