@@ -37,25 +37,12 @@ jobs:
           npx cap add android
           npx cap copy android
 
-      - name: Fix Kotlin stdlib duplicate classes
+      - name: Upgrade Gradle Wrapper to 8.5 and align Kotlin stdlib
         run: |
-          cat << 'EOF' > app_src/android/build.gradle
-          buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:8.3.2'
-                  classpath 'com.google.gms:google-services:4.4.2'
-              }
-          }
+          sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.5-all.zip/g' app_src/android/gradle/wrapper/gradle-wrapper.properties
+          cat << 'EOF' >> app_src/android/build.gradle
 
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
+          subprojects {
               configurations.all {
                   resolutionStrategy {
                       force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
@@ -63,10 +50,6 @@ jobs:
                       force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
                   }
               }
-          }
-
-          task clean(type: Delete) {
-              delete rootProject.buildDir
           }
           EOF
 
